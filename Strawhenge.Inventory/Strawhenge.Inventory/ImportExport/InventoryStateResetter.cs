@@ -15,6 +15,7 @@ namespace Strawhenge.Inventory.ImportExport
 
         public void Reset()
         {
+            _inventory.Interrupt();
             _logger.LogInformation("Resetting inventory...");
 
             ResetItems();
