@@ -7,6 +7,7 @@ namespace Strawhenge.Inventory.Tests
     class ProcedureTracker
     {
         readonly List<ProcedureInfo> _completedProcedures = new List<ProcedureInfo>();
+        readonly HashSet<string> _staysInProgress = new HashSet<string>();
         readonly TestOutputLogger _logger;
 
         public ProcedureTracker(TestOutputLogger logger)
@@ -14,8 +15,11 @@ namespace Strawhenge.Inventory.Tests
             _logger = logger;
         }
 
+        public void StayInProgress(string procedureName) => _staysInProgress.Add(procedureName);
+
         public void Track(TrackableProcedure procedure)
         {
+            procedure.StaysInProgress = _staysInProgress.Contains(procedure.ProcedureName);
             procedure.Completed += Log;
         }
 

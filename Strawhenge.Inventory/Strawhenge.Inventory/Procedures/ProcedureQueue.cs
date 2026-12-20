@@ -11,6 +11,7 @@ namespace Strawhenge.Inventory.Procedures
 
         Maybe<ProcedureProgress> _currentProgress = Maybe.None<ProcedureProgress>();
         bool _isPaused;
+        bool _isSkipping;
 
         public void Schedule(Procedure procedure) => Schedule(() => procedure);
 
@@ -40,20 +41,26 @@ namespace Strawhenge.Inventory.Procedures
 
         public void SkipAllScheduledProcedures()
         {
-            _currentProgress.Do(p => p.Skip());
-            _currentProgress = Maybe.None<ProcedureProgress>();
+            _isSkipping = true;
 
-            foreach (var procedure in _procedures)
+            try
             {
-                procedure().Skip();
-            }
+                _currentProgress.Do(p => p.Skip());
+                _currentProgress = Maybe.None<ProcedureProgress>();
 
-            _procedures.Clear();
+                // Skipping a procedure can schedule more, which are skipped too.
+                while (_procedures.Any())
+                    _procedures.Dequeue().Invoke().Skip();
+            }
+            finally
+            {
+                _isSkipping = false;
+            }
         }
 
         void Next()
         {
-            if (_isPaused || !_procedures.Any() || IsProcedureInProgress) return;
+            if (_isPaused || _isSkipping || !_procedures.Any() || IsProcedureInProgress) return;
 
             var procedure = _procedures.Dequeue().Invoke();
             var progress = new ProcedureProgress(procedure, OnComplete);

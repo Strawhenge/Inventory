@@ -24,6 +24,9 @@ namespace Strawhenge.Inventory.Tests
                 dto.SetHolster(itemHolster.HolsterName, holsterProcedures);
             }
 
+            if (item.Consumable.HasSome())
+                dto.SetConsumable(new ConsumableProceduresFake(_tracker, item.Name));
+
             return dto;
         }
     }

@@ -88,6 +88,11 @@ namespace Strawhenge.Inventory.Tests
             return Inventory.CreateApparelPiece(apparelPiece);
         }
 
+        /// <summary>
+        /// Procedures with this name, created from now on, stay in progress until they're skipped.
+        /// </summary>
+        public void StayInProgress(string procedureName) => _procedureTracker.StayInProgress(procedureName);
+
         public void VerifyProcedures(params ProcedureInfo[] expectedProcedures) =>
             _procedureTracker.VerifyProcedures(expectedProcedures);
 
