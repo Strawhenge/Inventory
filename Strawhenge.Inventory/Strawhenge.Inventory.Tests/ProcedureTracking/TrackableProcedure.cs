@@ -9,6 +9,13 @@ namespace Strawhenge.Inventory.Tests
 
         public new event Action<ProcedureInfo> Completed;
 
+        public string ProcedureName => _info.ProcedureName;
+
+        /// <summary>
+        /// When true, the procedure stays in progress after it begins, until it's skipped.
+        /// </summary>
+        public bool StaysInProgress { private get; set; }
+
         public TrackableProcedure(string itemName, string procedureName)
         {
             _info = new ProcedureInfo(itemName, procedureName);
@@ -21,12 +28,16 @@ namespace Strawhenge.Inventory.Tests
 
         protected override void OnBegin(Action endProcedure)
         {
+            if (StaysInProgress)
+                return;
+
             Completed?.Invoke(_info);
             endProcedure();
         }
 
         protected override void OnSkip()
         {
+            Completed?.Invoke(_info);
         }
     }
 }

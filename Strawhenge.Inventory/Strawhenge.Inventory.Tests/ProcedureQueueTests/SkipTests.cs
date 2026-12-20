@@ -113,5 +113,41 @@ namespace Strawhenge.Inventory.Tests.ProcedureQueueTests
             Assert.True(procedure1.HasSkipped);
             Assert.True(procedure2.HasSkipped);
         }
+
+        [Fact]
+        public void SkipAll_GivenSkippedProcSchedulesAnother_ShouldSkipThatProc()
+        {
+            var subject = new ProcedureQueue();
+            var procedure1 = new ProcedureFake();
+            var procedure2 = new ProcedureFake();
+            var procedure3 = new ProcedureFake();
+            subject.Schedule(procedure1);
+            subject.Schedule(() =>
+            {
+                subject.Schedule(procedure3);
+                return Procedure.Completed;
+            });
+            subject.Schedule(procedure2);
+
+            subject.SkipAllScheduledProcedures();
+
+            Assert.True(procedure2.HasSkipped);
+            Assert.False(procedure2.HasBegan);
+            Assert.True(procedure3.HasSkipped);
+            Assert.False(procedure3.HasBegan);
+        }
+
+        [Fact]
+        public void SkipAll_ShouldBeginProcScheduledAfterwards()
+        {
+            var subject = new ProcedureQueue();
+            subject.Schedule(new ProcedureFake());
+            subject.SkipAllScheduledProcedures();
+
+            var procedure = new ProcedureFake();
+            subject.Schedule(procedure);
+
+            Assert.True(procedure.HasBegan);
+        }
     }
 }

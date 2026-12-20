@@ -1,3 +1,4 @@
+using System;
 using Strawhenge.Common.Logging;
 using Strawhenge.Inventory.Apparel;
 using Strawhenge.Inventory.Effects;
@@ -16,6 +17,7 @@ namespace Strawhenge.Inventory
         readonly ProcedureQueue _procedureQueue;
         readonly InventoryStateImporter _stateImporter;
         readonly InventoryStateExporter _stateExporter;
+        readonly InventoryStateResetter _stateResetter;
 
         public Inventory(
             IItemProceduresFactory itemProceduresFactory,
@@ -49,7 +51,10 @@ namespace Strawhenge.Inventory
 
             _stateImporter = new InventoryStateImporter(this, logger);
             _stateExporter = new InventoryStateExporter(this);
+            _stateResetter = new InventoryStateResetter(this, logger);
         }
+
+        public event Action Resetted;
 
         public Hands Hands { get; }
 
@@ -104,6 +109,12 @@ namespace Strawhenge.Inventory
         public InventoryLootSource Loot()
         {
             return new InventoryLootSource(this);
+        }
+
+        public void Reset()
+        {
+            _stateResetter.Reset();
+            Resetted?.Invoke();
         }
     }
 }

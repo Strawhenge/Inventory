@@ -21,6 +21,17 @@ namespace Strawhenge.Inventory.Unity.ImportExport
 
         void Start()
         {
+            _inventory.Inventory.Resetted += ImportState;
+            ImportState();
+        }
+
+        void OnDestroy()
+        {
+            _inventory.Inventory.Resetted -= ImportState;
+        }
+
+        void ImportState()
+        {
             _inventory.Inventory.ImportState(new InventoryState(
                 GetItems(),
                 GetApparelPieces()));

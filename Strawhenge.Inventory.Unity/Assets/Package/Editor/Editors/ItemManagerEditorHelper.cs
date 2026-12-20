@@ -86,6 +86,10 @@ namespace Strawhenge.Inventory.Unity.Editor.Editors
             InspectHolsters();
             InspectInventory();
 
+            EditorGUILayout.Separator();
+            if (GUILayout.Button(nameof(Inventory.Reset)))
+                _inventory.Inventory.Reset();
+
             EditorGUI.EndDisabledGroup();
         }
 
