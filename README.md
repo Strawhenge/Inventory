@@ -13,7 +13,7 @@ The rules live in a plain .NET library (`Strawhenge.Inventory`) with no Unity de
 - **Apparel**: pieces worn in named slots, with effects applied while worn.
 - **Consumables**: consume from either hand to apply effects.
 - **Effects**: plug in your own game logic (health, armour, buffs, …).
-- **Procedure queue**: actions run in order and wait for animations; `Interrupt()` cancels pending ones.
+- **Procedure queue**: actions run in order and wait for animations; `Interrupt()` finishes them all straight away.
 - **Loot**: loot containers and other characters' inventories.
 - **Save/load**: export and import inventory state.
 - **Editor tooling**: one-click character setup, an Item Wizard that creates items and lets you position them in the hand and holsters visually, and wizards that build Animator states for you.
@@ -161,8 +161,9 @@ On `Inventory`:
 | `CreateItem(...)` | Add an item (from an `ItemScriptableObject`, an `ItemPickupScript` or an `Item`) |
 | `GetItemOrCreateTemporary(item)` | Find an item already in the inventory, or create a temporary one |
 | `CreateApparelPiece(...)` then `.Equip()` | Wear apparel |
-| `Interrupt()` | Cancel all queued actions |
-| `ExportState()` / `ImportState(state)` | Save and restore |
+| `Interrupt()` | Finish the current action and all queued ones straight away, without waiting for their animations |
+| `ExportState()` / `ImportState(state)` | Save and restore. Importing adds to what's already there |
+| `Reset()` | Interrupt, remove every item and apparel piece without dropping them, then raise `Resetted` |
 | `Loot()` | Expose the inventory as a loot source |
 
 Picking an item up from the world:
@@ -269,7 +270,7 @@ lootMenu.Open(otherCharacter.Inventory.Loot());
   ```
 
   Base classes and interfaces match too, so `Get<IWeaponStats>()` finds an entry that implements it. If more than one entry matches the same type, the first in the list is used and a warning is logged the first time that type is looked up.
-- **`ImportInventoryStateScript`**: give a character a starting loadout from the Inspector.
+- **`ImportInventoryStateScript`**: give a character a starting loadout from the Inspector. It's given again whenever the inventory is reset, so `Reset()` puts the character back to its default state (e.g. when reusing a pooled character). Without this script, `Reset()` leaves the inventory empty.
 - **`ResourcesItemRepository` / `ResourcesApparelPieceRepository`**: look up item and apparel assets by name from `Resources` folders (useful for save files). Names must be unique.
 - **UnityEvents** on `InventoryScript`, `HandScript` and `HolsterScript` fire when item and apparel prefabs are spawned, set and unset.
 
