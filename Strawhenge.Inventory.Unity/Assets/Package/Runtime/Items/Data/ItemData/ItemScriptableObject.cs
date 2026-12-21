@@ -58,8 +58,7 @@ namespace Strawhenge.Inventory.Unity.Items.ItemData
         IHoldItemData IItemData.RightHandHoldData => _rightHandHoldItemData;
 
         IDrawAnimationSettings IItemData.DrawAnimationSettings =>
-            _drawAnimationSettings.GetValueOrDefault(
-                () => NullDrawAnimationSettings.Instance);
+            _drawAnimationSettings.GetValueOrDefault(() => NullDrawAnimationSettings.Instance);
 
         Item _item;
 
@@ -85,7 +84,7 @@ namespace Strawhenge.Inventory.Unity.Items.ItemData
                             x.Add(data);
                     }
                 })
-                .SetLogger(new UnityLogger(this));
+                .SetLogger(Logger ?? new UnityLogger(this));
 
             foreach (var holsterItemData in _holsterItemData)
             {
