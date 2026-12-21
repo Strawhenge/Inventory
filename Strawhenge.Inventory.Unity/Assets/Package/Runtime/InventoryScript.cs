@@ -1,3 +1,4 @@
+using Strawhenge.Common.Unity;
 using Strawhenge.Common.Unity.Helpers;
 using Strawhenge.Common.Unity.Serialization;
 using Strawhenge.Inventory.Effects;
@@ -28,6 +29,7 @@ namespace Strawhenge.Inventory.Unity
         [SerializeField] LootCollectionScript _lootDropPrefab;
         [SerializeField, Tooltip("Optional.")] BaseEffectFactoryLocatorScript _effectFactoryLocator;
         [SerializeField] int _maxStoredItemsWeight;
+        [SerializeField] LoggerScript _logger;
         [SerializeField] UnityEvent<ItemScript> _itemInstantiated;
         [SerializeField] UnityEvent<ApparelPieceScript> _apparelPieceInstantiated;
 
@@ -42,11 +44,13 @@ namespace Strawhenge.Inventory.Unity
 
         Inventory CreateInventory()
         {
-            ComponentRefHelper.EnsureHierarchyComponent(ref _leftHand, nameof(_leftHand), this);
-            ComponentRefHelper.EnsureHierarchyComponent(ref _rightHand, nameof(_rightHand), this);
-            ComponentRefHelper.EnsureHierarchyComponent(ref _animator, nameof(_animator), this);
+            var logger = _logger != null
+                ? _logger.Logger
+                : new UnityLogger(gameObject);
 
-            var logger = new UnityLogger(gameObject);
+            ComponentRefHelper.EnsureHierarchyComponent(ref _leftHand, nameof(_leftHand), this, logger);
+            ComponentRefHelper.EnsureHierarchyComponent(ref _rightHand, nameof(_rightHand), this, logger);
+            ComponentRefHelper.EnsureHierarchyComponent(ref _animator, nameof(_animator), this, logger);
 
             var holdItemLeftAnimationHandler = new HoldItemLeftAnimationHandler(_animator);
             var holdItemRightAnimationHandler = new HoldItemRightAnimationHandler(_animator);
