@@ -1,22 +1,23 @@
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 using Strawhenge.Inventory.Unity.Items.ItemData;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.TestTools;
 
 namespace Strawhenge.Inventory.Unity.Tests
 {
     public class ItemScriptableObjectCustomData
     {
         readonly List<Object> _created = new();
+        FakeLogger _logger;
         ItemScriptableObject _item;
 
         [SetUp]
         public void SetUp()
         {
+            _logger = new FakeLogger();
             _item = Create<ItemScriptableObject>("Sword");
+            _item.Logger = _logger;
         }
 
         [TearDown]
@@ -54,7 +55,7 @@ namespace Strawhenge.Inventory.Unity.Tests
 
             // A destroyed entry still looks like an object to C#; only Unity's == null catches it.
             _item.ToItem().Get<IWeaponStats>().VerifyIsSome(stats);
-            LogAssert.NoUnexpectedReceived();
+            Assert.IsEmpty(_logger.Logs);
         }
 
         [Test]
@@ -64,13 +65,13 @@ namespace Strawhenge.Inventory.Unity.Tests
             var second = Create<ShieldStats>("Shield Stats");
             SetCustomData(first, second);
 
-            LogAssert.Expect(LogType.Warning, new Regex("Item 'Sword': 2 data values are a 'IWeaponStats'"));
-
             var item = _item.ToItem();
             item.Get<IWeaponStats>().VerifyIsSome(first);
             item.Get<IWeaponStats>(); // A second lookup shouldn't warn again.
 
-            LogAssert.NoUnexpectedReceived();
+            Assert.AreEqual(1, _logger.Logs.Count);
+            Assert.AreEqual(LogType.Warning, _logger.Logs[0].type);
+            StringAssert.Contains("Item 'Sword': 2 data values are a 'IWeaponStats'", _logger.Logs[0].message);
         }
 
         [Test]

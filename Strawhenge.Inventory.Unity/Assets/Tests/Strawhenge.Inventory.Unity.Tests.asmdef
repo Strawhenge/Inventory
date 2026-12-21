@@ -15,6 +15,7 @@
     "precompiledReferences": [
         "nunit.framework.dll",
         "Strawhenge.Inventory.dll",
+        "Strawhenge.Common.dll",
         "FunctionalUtilities.dll"
     ],
     "autoReferenced": false,
