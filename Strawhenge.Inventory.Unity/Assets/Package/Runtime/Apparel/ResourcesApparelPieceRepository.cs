@@ -11,7 +11,7 @@ namespace Strawhenge.Inventory.Unity.Apparel
     {
         static ResourcesApparelPieceRepository _instance;
 
-        [Obsolete("Use `Create` instead")]
+        [Obsolete("Use `Create` instead.")]
         public static ResourcesApparelPieceRepository GetOrCreateInstance()
         {
             _instance ??= Create(string.Empty);
