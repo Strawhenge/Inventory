@@ -1,6 +1,7 @@
 ﻿using FunctionalUtilities;
 using Strawhenge.Inventory.Apparel;
 using Strawhenge.Inventory.Unity.Apparel.ApparelPieceData;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,26 +11,31 @@ namespace Strawhenge.Inventory.Unity.Apparel
     {
         static ResourcesApparelPieceRepository _instance;
 
+        [Obsolete("Use `Create` instead.")]
         public static ResourcesApparelPieceRepository GetOrCreateInstance()
         {
-            if (_instance == null)
+            _instance ??= Create(string.Empty);
+            return _instance;
+        }
+
+        public static ResourcesApparelPieceRepository Create(string resourcesPath)
+        {
+            var apparelPieces = Resources
+                .LoadAll<ApparelPieceScriptableObject>(resourcesPath ?? string.Empty);
+
+            if (apparelPieces.Length == 0)
+                Debug.LogWarning($"No apparel pieces found in Resources path '{resourcesPath}'.");
+            
+            var apparelPiecesByName = new Dictionary<string, ApparelPieceScriptableObject>();
+            foreach (var apparelPiece in apparelPieces)
             {
-                var apparelPieces = Resources
-                    .LoadAll<ApparelPieceScriptableObject>(string.Empty);
+                if (apparelPiecesByName.ContainsKey(apparelPiece.name))
+                    Debug.LogWarning($"Duplicate apparel pieces named '{apparelPiece.name}'.", apparelPiece);
 
-                var apparelPiecesByName = new Dictionary<string, ApparelPieceScriptableObject>();
-                foreach (var apparelPiece in apparelPieces)
-                {
-                    if (apparelPiecesByName.ContainsKey(apparelPiece.name))
-                        Debug.LogWarning($"Duplicate apparel pieces named '{apparelPiece.name}'.", apparelPiece);
-
-                    apparelPiecesByName[apparelPiece.name] = apparelPiece;
-                }
-
-                _instance = new ResourcesApparelPieceRepository(apparelPiecesByName);
+                apparelPiecesByName[apparelPiece.name] = apparelPiece;
             }
 
-            return _instance;
+            return new ResourcesApparelPieceRepository(apparelPiecesByName);
         }
 
         readonly Dictionary<string, ApparelPieceScriptableObject> _apparelPiecesByName;
