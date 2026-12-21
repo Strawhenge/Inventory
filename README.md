@@ -271,7 +271,7 @@ lootMenu.Open(otherCharacter.Inventory.Loot());
 
   Base classes and interfaces match too, so `Get<IWeaponStats>()` finds an entry that implements it. If more than one entry matches the same type, the first in the list is used and a warning is logged the first time that type is looked up.
 - **`ImportInventoryStateScript`**: give a character a starting loadout from the Inspector. It's given again whenever the inventory is reset, so `Reset()` puts the character back to its default state (e.g. when reusing a pooled character). Without this script, `Reset()` leaves the inventory empty.
-- **`ResourcesItemRepository` / `ResourcesApparelPieceRepository`**: look up item and apparel assets by name from `Resources` folders (useful for save files). Names must be unique.
+- **`ResourcesItemRepository` / `ResourcesApparelPieceRepository`**: look up item and apparel assets by name from `Resources` folders (useful for save files). Names must be unique. Create one with `Create(path)` and keep it, as each call loads the assets again. The path is the folder holding the assets, relative to any `Resources` folder (e.g. `"ScriptableObjects/Items"`, forward slashes), and its subfolders are searched too. An empty path searches every `Resources` folder, which can be slow in a large project. A warning is logged if nothing is found. `GetOrCreateInstance()` is obsolete.
 - **UnityEvents** on `InventoryScript`, `HandScript` and `HolsterScript` fire when item and apparel prefabs are spawned, set and unset.
 
 ## Repository layout
