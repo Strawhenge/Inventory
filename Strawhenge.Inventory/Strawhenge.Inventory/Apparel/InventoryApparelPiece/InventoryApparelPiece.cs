@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Strawhenge.Common;
+using Strawhenge.Common.Extensions;
 using Strawhenge.Inventory.Effects;
 
 namespace Strawhenge.Inventory.Apparel

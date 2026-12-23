@@ -1,4 +1,4 @@
-﻿using Strawhenge.Common;
+﻿using Strawhenge.Common.Extensions;
 using Strawhenge.Common.Unity.Helpers;
 using Strawhenge.Inventory.ImportExport;
 using System.Collections.Generic;

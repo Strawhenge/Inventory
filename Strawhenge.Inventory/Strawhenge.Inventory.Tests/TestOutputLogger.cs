@@ -13,6 +13,8 @@ namespace Strawhenge.Inventory.Tests
             _testOutput = testOutput;
         }
 
+        public bool IsEnabled(LogLevel level) => true;
+
         public void LogInformation(string message) => _testOutput.WriteLine($"[Information] {message}");
 
         public void LogWarning(string message) => _testOutput.WriteLine($"[Warning] {message}");

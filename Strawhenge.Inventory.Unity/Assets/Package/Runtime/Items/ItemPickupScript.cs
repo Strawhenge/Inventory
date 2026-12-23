@@ -1,4 +1,4 @@
-using Strawhenge.Common;
+using Strawhenge.Common.Extensions;
 using Strawhenge.Inventory.Items;
 using Strawhenge.Inventory.Unity.Items.ItemData;
 using UnityEngine;

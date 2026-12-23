@@ -1,9 +1,9 @@
-﻿using Strawhenge.Common;
-using Strawhenge.Inventory.Apparel;
+﻿using Strawhenge.Inventory.Apparel;
 using Strawhenge.Inventory.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Strawhenge.Common.Extensions;
 
 namespace Strawhenge.Inventory.Loot
 {

@@ -1,5 +1,5 @@
 ﻿using Strawhenge.Common.Logging;
-using Strawhenge.Common.Unity;
+using Strawhenge.Common.Unity.Logging;
 using System;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;

@@ -1,5 +1,5 @@
 using FunctionalUtilities;
-using Strawhenge.Common.Unity;
+using Strawhenge.Common.Unity.Logging;
 using Strawhenge.Inventory.Effects;
 using Strawhenge.Inventory.Unity.Effects;
 

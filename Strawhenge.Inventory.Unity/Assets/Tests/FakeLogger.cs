@@ -1,3 +1,4 @@
+using Strawhenge.Common.Logging;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,6 +14,8 @@ namespace Strawhenge.Inventory.Unity.Tests
         readonly List<(LogType type, string message)> _logs = new();
 
         public IReadOnlyList<(LogType type, string message)> Logs => _logs;
+
+        public bool IsEnabled(LogLevel level) => true;
 
         public void LogInformation(string message) => _logs.Add((LogType.Log, message));
 

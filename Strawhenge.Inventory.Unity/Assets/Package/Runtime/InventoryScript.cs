@@ -1,6 +1,6 @@
-using Strawhenge.Common.Unity;
 using Strawhenge.Common.Unity.Helpers;
-using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Common.Unity.Logging;
+using Strawhenge.Common.Unity.Serialization.SerializedList;
 using Strawhenge.Inventory.Effects;
 using Strawhenge.Inventory.Unity.Animation;
 using Strawhenge.Inventory.Unity.Apparel;
@@ -11,7 +11,7 @@ using Strawhenge.Inventory.Unity.Loot;
 using Strawhenge.Inventory.Unity.Menu;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityLogger = Strawhenge.Common.Unity.UnityLogger;
+using UnityLogger = Strawhenge.Common.Unity.Logging.UnityLogger;
 
 namespace Strawhenge.Inventory.Unity
 {

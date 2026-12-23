@@ -1,4 +1,4 @@
-﻿using Strawhenge.Common.Unity.Serialization;
+﻿using Strawhenge.Common.Unity.Serialization.SerializedSource;
 using Strawhenge.Inventory.Unity.Items.DrawAnimationSettings;
 using System;
 using UnityEngine;

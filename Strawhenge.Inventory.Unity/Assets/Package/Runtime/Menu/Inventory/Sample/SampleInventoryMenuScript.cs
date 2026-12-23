@@ -1,5 +1,5 @@
-using Strawhenge.Common;
-using Strawhenge.Common.Unity;
+using Strawhenge.Common.Extensions;
+using Strawhenge.Common.Unity.Events;
 using System;
 using UnityEngine;
 using UnityEngine.Events;

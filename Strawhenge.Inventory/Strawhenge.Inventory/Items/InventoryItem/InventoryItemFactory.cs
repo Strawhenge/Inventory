@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using Strawhenge.Common;
+using Strawhenge.Common.Extensions;
 using Strawhenge.Inventory.Effects;
 using Strawhenge.Inventory.Procedures;
 

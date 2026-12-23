@@ -1,5 +1,5 @@
 ﻿using FunctionalUtilities;
-using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Common.Unity.Serialization.SerializedSource;
 using Strawhenge.Inventory.Items;
 using Strawhenge.Inventory.Unity.Items.ConsumableData;
 using Strawhenge.Inventory.Unity.Items.DrawAnimationSettings;
@@ -8,7 +8,7 @@ using Strawhenge.Inventory.Unity.Items.HolsterItemData;
 using System;
 using UnityEngine;
 using UnityEngine.Serialization;
-using UnityLogger = Strawhenge.Common.Unity.UnityLogger;
+using UnityLogger = Strawhenge.Common.Unity.Logging.UnityLogger;
 
 namespace Strawhenge.Inventory.Unity.Items.ItemData
 {

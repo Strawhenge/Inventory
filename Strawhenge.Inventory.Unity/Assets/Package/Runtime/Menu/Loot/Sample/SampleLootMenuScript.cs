@@ -1,5 +1,5 @@
-using Strawhenge.Common;
-using Strawhenge.Common.Unity;
+using Strawhenge.Common.Extensions;
+using Strawhenge.Common.Unity.Events;
 using Strawhenge.Common.Unity.Helpers;
 using Strawhenge.Inventory.Apparel;
 using Strawhenge.Inventory.Items;

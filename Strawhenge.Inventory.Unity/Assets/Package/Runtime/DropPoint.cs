@@ -1,4 +1,4 @@
-﻿using Strawhenge.Common.Unity;
+﻿using Strawhenge.Common.Unity.Dtos;
 using UnityEngine;
 
 namespace Strawhenge.Inventory.Unity

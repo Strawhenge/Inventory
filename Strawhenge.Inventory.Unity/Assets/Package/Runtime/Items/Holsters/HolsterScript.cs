@@ -1,4 +1,5 @@
-﻿using Strawhenge.Common.Unity;
+﻿using Strawhenge.Common.Unity.Dtos;
+using Strawhenge.Common.Unity.Extensions;
 using Strawhenge.Inventory.Unity.Items.HolsterItemData;
 using UnityEngine;
 using UnityEngine.Events;
